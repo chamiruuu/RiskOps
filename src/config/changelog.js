@@ -1,10 +1,15 @@
 // src/config/changelog.js
 
 // Change this single line whenever you release a new update!
-export const APP_VERSION = "1.0.39";
+export const APP_VERSION = "1.0.40";
 
 // Add your newest updates to the TOP of this list
 export const VERSION_HISTORY_ITEMS = [
+  {
+    version: "1.0.40",
+    date: "15 Dec 2026",
+    notes: "PG Soft (Z) Update: Updated the generated query script to use Operator Name ZF18321001WIN.",
+  },
   {
     version: "1.0.39",
     date: "18 Nov 2026",

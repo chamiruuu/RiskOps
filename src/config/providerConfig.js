@@ -69,7 +69,7 @@ export const PROVIDER_CONFIG = {
       const { providerAccount } = data;
 
       if (providerAccount) {
-        return `Hello sir this is ${workName},\nPlease help us check member betting normal or not. Thank you.\n\nMember Account：${providerAccount}\nOperator Token ：acf5843097aa4e35b2ba72b75f7b1853`;
+        return `Hello sir this is ${workName},\nPlease help us check member betting normal or not. Thank you.\n\nMember Account：${providerAccount}\nOperator Name：ZF18321001WIN`;
       }
       return "// fill in the required input fields.";
     },
