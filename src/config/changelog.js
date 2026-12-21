@@ -1,10 +1,15 @@
 // src/config/changelog.js
 
 // Change this single line whenever you release a new update!
-export const APP_VERSION = "1.0.40";
+export const APP_VERSION = "1.0.41";
 
 // Add your newest updates to the TOP of this list
 export const VERSION_HISTORY_ITEMS = [
+  {
+    version: "1.0.41",
+    date: "21 Dec 2026",
+    notes: "PG Soft (Z) SOP: Updated submission to the Zenith Customer Service portal, added the SOP screenshot and portal limits/defaults, removed the script preview, and aligned loss confirmations with PG Soft.",
+  },
   {
     version: "1.0.40",
     date: "15 Dec 2026",

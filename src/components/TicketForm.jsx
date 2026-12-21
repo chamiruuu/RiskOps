@@ -161,7 +161,9 @@ export default function TicketForm({ onAddTicket }) {
   const [sboConfirmed, setSboConfirmed] = useState(false);
 
   const isStrictProvider =
-    formData.provider === "PG Soft" || formData.provider === "Choice Casino";
+    formData.provider === "PG Soft" ||
+    formData.provider === "PG Soft (Z)" ||
+    formData.provider === "Choice Casino";
 
   useEffect(() => {
     setProviderSearch(formData.provider);
@@ -1629,7 +1631,9 @@ export default function TicketForm({ onAddTicket }) {
         <div className="p-6 bg-slate-50/50 border-t border-slate-100">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold text-slate-400 uppercase">
-              Script Preview
+              {currentConfig?.hideScriptPreview
+                ? "Loss / Hold Confirmations"
+                : "Script Preview"}
             </span>
 
             <div className="flex items-center gap-1.5">
@@ -1722,6 +1726,7 @@ export default function TicketForm({ onAddTicket }) {
           </div>
 
           <div
+            hidden={currentConfig?.hideScriptPreview}
             onClick={handleCopy}
             className={`relative group bg-white border rounded-xl p-4 text-xs font-mono h-[130px] overflow-y-auto shadow-sm leading-relaxed transition-all 
               ${currentConfig && !generatedScript.startsWith("//") ? "cursor-pointer hover:border-indigo-400 hover:ring-4 hover:ring-indigo-50 text-slate-700" : "text-slate-400 cursor-not-allowed border-slate-200"} 

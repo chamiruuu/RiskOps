@@ -56,20 +56,33 @@ export const PROVIDER_CONFIG = {
   },
 
   "PG Soft (Z)": {
-    channel: "ZF1832(C)/ ZA/ PG对接群",
+    channel: "Zenith Customer Service portal (submit via portal)",
     sla: "Standard",
     conditions: [
-      "Ensure the member account is included in the query.",
+      "Use the BO1.13 Provider ID as the Player ID.",
+      "Submit a maximum of 10 Player IDs per request. Submit additional players separately.",
+      "If no date range is specified, use the last 7 days.",
     ],
     process: [
-      "Submit the generated script to ZF1832(C)/ ZA/ PG对接群.",
+      "Open the Zenith Customer Service portal: https://zfzenith.atlassian.net/servicedesk/customer/portals",
+      'Select "风控".',
+      'Set Target language to "英文 English".',
+      'Select Product "Pocket Game Soft(PG)".',
+      'Set Inquiry type to "玩家".',
+      "Select the number of players (up to 10 per request).",
+      {
+        text: "Fill in Player Group (Player ID) with the BO1.13 Provider ID, enter the Start / End Date (last 7 days by default), set Operator Code to ZF18321001WIN, and include the Bet ID if applicable.",
+        image: "https://snipboard.io/m6TgEv.jpg",
+      },
+      'Click "发送" to submit.',
     ],
     requiredFields: ["memberId", "providerAccount"],
-    generateScript: (data, workName) => {
+    hideScriptPreview: true,
+    generateScript: (data) => {
       const { providerAccount } = data;
 
       if (providerAccount) {
-        return `Hello sir this is ${workName},\nPlease help us check member betting normal or not. Thank you.\n\nMember Account：${providerAccount}\nOperator Name：ZF18321001WIN`;
+        return `Zenith Customer Service portal submission\nProduct: Pocket Game Soft(PG)\nInquiry type: 玩家\nNumber of players: 1\nPlayer Group (Player ID): ${providerAccount} (BO1.13 Provider ID)\nStart / End Date: Last 7 days by default (change in the portal if needed)\nOperator Code: ZF18321001WIN\nBet ID: Enter if applicable`;
       }
       return "// fill in the required input fields.";
     },
