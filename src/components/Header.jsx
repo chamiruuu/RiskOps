@@ -51,6 +51,7 @@ import {
   shouldEscalateLogicEntry,
 } from "../lib/logicHealth";
 import { APP_VERSION, VERSION_HISTORY_ITEMS } from "../config/changelog";
+import ThemeToggle from "./ThemeToggle";
 
 const LOGIC_HEALTH_HISTORY_HOURS = 24;
 
@@ -1553,7 +1554,7 @@ export default function Header() {
   const gradientDutyCount = mappedDutyArray.length;
   const useGradientLogoIcon = gradientDutyCount >= 2;
   const logoTitleColor =
-    gradientDutyCount === 1 ? dutyColors[mappedDutyArray[0]] : "#000000";
+    gradientDutyCount === 1 ? dutyColors[mappedDutyArray[0]] : undefined;
 
   const getTicketDutyThemeKey = (ticketDuty) => {
     if (Array.isArray(ticketDuty)) {
@@ -2146,7 +2147,7 @@ export default function Header() {
           </div>
           <div>
             <h1
-              className="text-sm font-black tracking-tight transition-colors duration-300"
+              className="text-sm font-black tracking-tight text-[#000] dark:text-slate-900 transition-colors duration-300"
               style={{ color: logoTitleColor }}
             >
               RiskOps Portal
@@ -2168,6 +2169,8 @@ export default function Header() {
               <ArrowLeftRight size={16} strokeWidth={2.5} />
             </button>
           )}
+
+          <ThemeToggle />
 
           <button
             onClick={() => {
@@ -2959,7 +2962,7 @@ export default function Header() {
                         <span className="truncate pr-2">{cycle}</span>
                         {activeCycle === cycle && (
                           <div
-                            className={`w-2 h-2 rounded-full shadow-sm ${selectedCycle === cycle ? "bg-white" : "bg-emerald-500"}`}
+                            className={`w-2 h-2 rounded-full shadow-sm ${selectedCycle === cycle ? "bg-[#fff]" : "bg-emerald-500"}`}
                             title="Active Cycle"
                           ></div>
                         )}

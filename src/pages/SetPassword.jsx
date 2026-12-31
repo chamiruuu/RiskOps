@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "../lib/supabase";
+import ThemeToggle from "../components/ThemeToggle";
 import {
   ShieldCheck,
   Mail,
@@ -95,7 +96,7 @@ export default function SetPassword() {
   // --- NEW: THE DEAD END SUCCESS UI ---
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 font-sans selection:bg-indigo-500/30">
+      <div className="always-dark min-h-screen bg-slate-900 flex items-center justify-center p-4 font-sans selection:bg-indigo-500/30">
         <div className="max-w-md w-full bg-slate-800 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden animate-in fade-in zoom-in-95 duration-500 text-center p-10">
           <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle size={40} className="text-emerald-500" />
@@ -127,7 +128,8 @@ export default function SetPassword() {
 
   // --- STANDARD FORM UI (Unchanged) ---
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-100 to-indigo-50 flex items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-linear-to-br from-slate-100 to-indigo-50 dark:from-slate-50 dark:to-slate-50 flex items-center justify-center p-4 font-sans">
+      <ThemeToggle className="fixed top-6 right-6 z-10" />
       <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-500">
         <div className="bg-indigo-700 px-8 py-10 text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">

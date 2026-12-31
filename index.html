@@ -5,7 +5,16 @@
     <link rel="icon" type="image/png" href="/riskops-icon.png" />
     <link rel="apple-touch-icon" href="/riskops-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RiskOps_v1.0.40</title>
+    <script>
+      // Set dark mode before first paint so the page doesn't flash white
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("riskops-theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+    <title>RiskOps_v1.0.43</title>
   </head>
   <body>
     <div id="root"></div>

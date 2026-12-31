@@ -1,10 +1,15 @@
 // src/config/changelog.js
 
 // Change this single line whenever you release a new update!
-export const APP_VERSION = "1.0.42";
+export const APP_VERSION = "1.0.43";
 
 // Add your newest updates to the TOP of this list
 export const VERSION_HISTORY_ITEMS = [
+  {
+    version: "1.0.43",
+    date: "31 Dec 2026",
+    notes: "Dark Mode: Added a dark navy theme with a sun/moon switch in the top bar and on the login pages. The app follows your Windows setting until you choose, then remembers your choice on that computer.",
+  },
   {
     version: "1.0.42",
     date: "31 Dec 2026",

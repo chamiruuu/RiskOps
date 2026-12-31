@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useDuty } from '../context/DutyContext';
+import ThemeToggle from '../components/ThemeToggle';
 import { useNavigate } from 'react-router-dom';
 import { Clock, Lock, Mail, Shield, ChevronRight, LogOut, LayoutDashboard, Check } from 'lucide-react';
 
@@ -215,6 +216,7 @@ export default function Login() {
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <ThemeToggle className="fixed top-6 right-6 z-10" />
         <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-slate-100 relative">
           
           {/* Header */}
@@ -275,7 +277,7 @@ export default function Login() {
               className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-sm transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {isProcessing ? (
-                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-5 h-5 border-2 border-current/30 border-t-current rounded-full animate-spin" />
               ) : (
                 <>
                   Sign In <ChevronRight size={18} />
@@ -296,6 +298,7 @@ export default function Login() {
   // 2. Modern Duty Selection (Multi-Select)
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 p-4">
+      <ThemeToggle className="fixed top-6 right-6 z-10" />
       
       <div className="text-center mb-10 max-w-lg">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs font-medium mb-4">
