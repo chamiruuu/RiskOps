@@ -86,6 +86,9 @@ export const PROVIDER_CONFIG = {
       }
       return "// fill in the required input fields.";
     },
+    // Enables the "Within 1 week" option when completing a ticket
+    generateWithinWeekScript: (providerId, workName) =>
+      `Hi Team, please refer to the message from the provider. Thank You - ${workName}\n\n【Hi team, this ${providerId} has been submitted for risk investigation within the last 1 week, so we will not accept this risk request investigation again.\nWhether the operator provides the player name or the bet ID, and if the player has been investigated within the past week, players will remain under surveillance for another week if no anomalies have been reported. Therefore, the player and payouts are correct and normal. If any anomalies are detected, we will inform you immediately.】`,
   },
 
   // --- 2. EVOLUTION GAMING (UPDATED) ---

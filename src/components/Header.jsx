@@ -1644,7 +1644,10 @@ export default function Header() {
         if (historyFilterStatus === "Normal") {
           matchesStatus = normalizedRowStatus === "NORMAL";
         } else if (historyFilterStatus === "Abnormal") {
-          matchesStatus = normalizedRowStatus !== "NORMAL";
+          matchesStatus =
+            normalizedRowStatus !== "NORMAL" && normalizedRowStatus !== "1 WEEK";
+        } else if (historyFilterStatus === "1 WEEK") {
+          matchesStatus = normalizedRowStatus === "1 WEEK";
         }
       }
 
@@ -3599,6 +3602,7 @@ export default function Header() {
                     <option value="All">All</option>
                     <option value="Normal">Normal</option>
                     <option value="Abnormal">Abnormal</option>
+                    <option value="1 WEEK">1 Week</option>
                   </select>
                 </div>
 
@@ -3771,7 +3775,9 @@ export default function Header() {
                                 className={`inline-block px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
                                   t.status === "Normal" || t.status === "NORMAL"
                                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                    : "bg-rose-50 text-rose-700 border border-rose-200"
+                                    : t.status === "1 WEEK"
+                                      ? "bg-sky-50 text-sky-700 border border-sky-200"
+                                      : "bg-rose-50 text-rose-700 border border-rose-200"
                                 }`}
                               >
                                 {t.status}

@@ -1792,6 +1792,11 @@ export default function TicketTable({
     const { type, abnormalType, ticket } = completeModal;
     if (type === "Normal") {
       return `Hi sir as we checked, the member bet is normal in provider ${ticket?.provider || "-"}. Thank you - ${shortWorkName}.`;
+    } else if (type === "Within 1 week") {
+      return PROVIDER_CONFIG[ticket.provider].generateWithinWeekScript(
+        ticket.provider_account || "-",
+        shortWorkName,
+      );
     } else if (type === "Void") {
       return `[System Note] This ticket was marked as Void by ${shortWorkName}. No action required.`;
     } else {
@@ -1811,7 +1816,9 @@ export default function TicketTable({
         ? "Normal"
         : completeModal.type === "Void"
           ? "VOID"
-          : completeModal.abnormalType.toUpperCase();
+          : completeModal.type === "Within 1 week"
+            ? "1 WEEK"
+            : completeModal.abnormalType.toUpperCase();
 
     const targetTicketId = completeModal.ticket.id;
     const existingHandoverHistory = normalizeHandoverHistory(
@@ -2544,7 +2551,7 @@ export default function TicketTable({
                     </td>
                     <td className="px-4 py-2 text-center">
                       <span
-                        className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase tracking-wider ${!isCompleted ? "bg-amber-50 text-amber-700 border-amber-200" : ticket.status === "Normal" || ticket.status === "NORMAL" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : ticket.status === "VOID" || ticket.status === "Void" ? "bg-slate-100 text-slate-500 border-slate-300" : "bg-rose-50 text-rose-700 border-rose-200"}`}
+                        className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase tracking-wider ${!isCompleted ? "bg-amber-50 text-amber-700 border-amber-200" : ticket.status === "Normal" || ticket.status === "NORMAL" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : ticket.status === "1 WEEK" ? "bg-sky-50 text-sky-700 border-sky-200" : ticket.status === "VOID" || ticket.status === "Void" ? "bg-slate-100 text-slate-500 border-slate-300" : "bg-rose-50 text-rose-700 border-rose-200"}`}
                       >
                         {!isCompleted ? "Wait for provider" : ticket.status}
                       </span>
@@ -3209,6 +3216,34 @@ export default function TicketTable({
                       />
                     </button>
 
+                    {PROVIDER_CONFIG[completeModal.ticket?.provider]
+                      ?.generateWithinWeekScript && (
+                      <button
+                        onClick={() =>
+                          setCompleteModal({
+                            ...completeModal,
+                            type: "Within 1 week",
+                            step: "script",
+                          })
+                        }
+                        className="w-full flex items-center justify-between px-4 py-3 bg-white border border-sky-200 hover:border-sky-400 hover:bg-sky-50 rounded-xl transition-all group shadow-sm text-left"
+                      >
+                        <div>
+                          <span className="block text-sm font-bold text-sky-700 group-hover:text-sky-800">
+                            Within 1 week
+                          </span>
+                          <span className="block text-xs text-sky-600/70 mt-0.5">
+                            Provider already investigated this player in the last
+                            week.
+                          </span>
+                        </div>
+                        <History
+                          size={20}
+                          className="text-sky-400 group-hover:text-sky-600"
+                        />
+                      </button>
+                    )}
+
                     {/* --- NEW VOID BUTTON --- */}
                     <button
                       onClick={() =>
@@ -3295,6 +3330,7 @@ export default function TicketTable({
                           ...completeModal,
                           step:
                             completeModal.type === "Normal" ||
+                            completeModal.type === "Within 1 week" ||
                             completeModal.type === "Void"
                               ? "select"
                               : "input-abnormal",
@@ -3310,7 +3346,9 @@ export default function TicketTable({
                           ? "bg-emerald-100 text-emerald-700"
                           : completeModal.type === "Void"
                             ? "bg-slate-200 text-slate-700"
-                            : "bg-rose-100 text-rose-700"
+                            : completeModal.type === "Within 1 week"
+                              ? "bg-sky-100 text-sky-700"
+                              : "bg-rose-100 text-rose-700"
                       }`}
                     >
                       {completeModal.type}{" "}

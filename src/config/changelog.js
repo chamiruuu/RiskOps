@@ -1,10 +1,15 @@
 // src/config/changelog.js
 
 // Change this single line whenever you release a new update!
-export const APP_VERSION = "1.0.41";
+export const APP_VERSION = "1.0.42";
 
 // Add your newest updates to the TOP of this list
 export const VERSION_HISTORY_ITEMS = [
+  {
+    version: "1.0.42",
+    date: "31 Dec 2026",
+    notes: "PG Soft (Z) Update: Added a Within 1 week completion option that copies the provider message and marks the ticket as 1 WEEK, plus a 1 Week status filter in the archive history.",
+  },
   {
     version: "1.0.41",
     date: "21 Dec 2026",
